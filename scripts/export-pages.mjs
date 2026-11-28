@@ -199,8 +199,31 @@ const BARE_PAGES = ["stay", "dining", "experiences", "gallery", "location", "con
 const forward = `<script>(function(){var b=${JSON.stringify(base)},t=${JSON.stringify(legacyTargets)},bare=${JSON.stringify(BARE_PAGES)};var p=location.pathname;if(b&&p.indexOf(b)===0)p=p.slice(b.length)||"/";if(p.length>1)p=p.replace(/\\/+$/,"");var to=t[p];if(!to){var f=p.split("/")[1]||"";if(bare.indexOf(f)>=0){var m=document.cookie.match(/(?:^|; )pkh_lang=(th|en)/);var l=m?m[1]:((navigator.language||"").toLowerCase().indexOf("en")===0?"en":"th");to="/"+l+p+"/"}}if(!to)return;window.__pkhFwd=1;var u=new URL(b+to,location.origin);new URLSearchParams(location.search).forEach(function(v,k){if(k!=="page"&&k!=="galleryshow"&&!u.searchParams.has(k))u.searchParams.append(k,v)});location.replace(u.pathname+u.search+u.hash)})()</script>`;
 fs.writeFileSync(path.join(out, "404.html"), notFoundHtml.replace("<head>", `<head>${forward}${toEnglish}`));
 
+/** The title and description of a built page, as the page writes them (already escaped for HTML). */
+function readSeo(file) {
+  const html = fs.readFileSync(file, "utf8");
+  return {
+    title: (/<title>([^<]*)<\/title>/.exec(html) || [])[1] || "",
+    description: (/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || "",
+  };
+}
+
 // The root: with no server to read the Accept-Language header, a small page sends the visitor to a
 // language — a saved explicit choice first, then the browser's first language, then Thai — and offers both.
+// On the public site it must not be "noindex" (28 Nov 2026): the domain's home address is the result search engines
+// already show for the resort (the 2012 site's), and a noindex there would only drop it. Instead it names the Thai
+// home page, the site's x-default, as the page it stands for, with both languages as alternates, so search engines
+// fold it into the new home page. A preview stays noindex.
+const thHome = readSeo(path.join(out, "th", "index.html"));
+const rootHead = production
+  ? [
+      `<link rel="canonical" href="${origin}${base}/th/">`,
+      `<link rel="alternate" hreflang="th" href="${origin}${base}/th/">`,
+      `<link rel="alternate" hreflang="en" href="${origin}${base}/en/">`,
+      `<link rel="alternate" hreflang="x-default" href="${origin}${base}/th/">`,
+      thHome.description ? `<meta name="description" content="${thHome.description}">` : "",
+    ].filter(Boolean).join("\n")
+  : `<meta name="robots" content="noindex">`;
 fs.writeFileSync(
   path.join(out, "index.html"),
   `<!doctype html>
@@ -208,8 +231,8 @@ fs.writeFileSync(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Phukumhom Resort Khao Yai</title>
+${rootHead}
+<title>${production && thHome.title ? thHome.title : "Phukumhom Resort Khao Yai"}</title>
 <script>(function(){var m=document.cookie.match(/(?:^|; )pkh_lang=(th|en)/);var l=m?m[1]:((navigator.language||"").toLowerCase().indexOf("en")===0?"en":"th");location.replace("./"+l+"/"+location.hash)})()</script>
 <noscript><meta http-equiv="refresh" content="0; url=./th/"></noscript>
 <style>
