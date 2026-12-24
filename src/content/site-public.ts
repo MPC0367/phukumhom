@@ -31,7 +31,9 @@ export const FLAGS: Flags = {
   instagram: false,
   reviewRating: true,
   enquiryDelivery: false,
-  analytics: false,
+  // On since the owner of O2 asked for it on the live sites (25 Dec 2026). Still inert without a measurement id,
+  // which only the public build sets (.github/workflows/pages.yml), so a preview never measures anyone.
+  analytics: true,
   // Off until the owner confirms the Google listing's pin is the entrance (RESEARCH Q-14).
   // "Open in Google Maps" stays as a plain link.
   mapEmbed: false,
@@ -39,6 +41,14 @@ export const FLAGS: Flags = {
 
 /** Analytics stays inert unless a measurement id is configured through the environment. */
 export const GA4_MEASUREMENT_ID: string | null = process.env.NEXT_PUBLIC_GA4_ID || null;
+
+/**
+ * O2's visit counter: no cookies, nothing that names a person, one more in the day's totals. Its script counts only
+ * for a site name its server knows, so the name is set by the public build alone (NEXT_PUBLIC_O2_COUNTER).
+ */
+export const VISIT_COUNTER: { site: string; src: string } | null = process.env.NEXT_PUBLIC_O2_COUNTER
+  ? { site: process.env.NEXT_PUBLIC_O2_COUNTER, src: "https://o2-site-counter.wild-wind-8d55.workers.dev/count.js" }
+  : null;
 
 /** Published links (both "confirmed" in the ledger). */
 export const FACEBOOK_URL = "https://www.facebook.com/PhukumhomResort";

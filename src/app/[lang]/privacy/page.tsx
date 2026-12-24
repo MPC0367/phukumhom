@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { LegalPage } from "@/components/page/LegalPage";
 import { Onward } from "@/components/page";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { privacy } from "@/content/pages/legal";
+import { PRIVACY_UPDATED, privacy } from "@/content/pages/legal";
 import type { LegalCondition } from "@/content/pages/legal";
 import { flag, site } from "@/content/site";
-import { IS_PREVIEW, PREVIEW_HOST } from "@/content/site-public";
+import { IS_PREVIEW, PREVIEW_HOST, VISIT_COUNTER } from "@/content/site-public";
 import { isLocale } from "@/i18n/config";
 import { t } from "@/i18n/ui";
 import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -36,6 +36,7 @@ export default async function PrivacyPage({ params }: Props) {
   const conditions: LegalCondition[] = [
     IS_PREVIEW ? "preview" : "official",
     measuring ? "analytics-on" : "analytics-off",
+    ...(VISIT_COUNTER ? (["counter-on"] as const) : []),
     flag("enquiryDelivery") ? "delivery-on" : "delivery-off",
     PREVIEW_HOST === "github-pages" ? "host-github-pages" : "host-unspecified",
   ];
@@ -51,7 +52,7 @@ export default async function PrivacyPage({ params }: Props) {
           ]),
         ]}
       />
-      <LegalPage lang={lang} route="privacy" copy={privacy[lang]} conditions={conditions} />
+      <LegalPage lang={lang} route="privacy" copy={privacy[lang]} conditions={conditions} updated={measuring || VISIT_COUNTER ? PRIVACY_UPDATED : undefined} />
       <Onward lang={lang} page="privacy" />
     </>
   );

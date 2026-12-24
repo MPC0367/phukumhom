@@ -6,7 +6,7 @@
  * except the two server snapshots.
  *
  * Stored value: "v1:granted:2026-10-07" or "v1:denied:2026-10-07" under the key below. It records a
- * choice and the day it was made, nothing about the visitor. A choice is honoured for twelve months
+ * choice and the day it was made, nothing about the visitor. A choice is honoured for 180 days
  * and then asked again; a value in any other shape counts as no choice.
  *
  * If the browser blocks storage (private modes, strict settings) the choice is kept in memory for
@@ -15,12 +15,18 @@
 
 export const CONSENT_STORAGE_KEY = "pkh_consent";
 const CONSENT_VERSION = 1;
-const CONSENT_MAX_AGE_DAYS = 365;
+const CONSENT_MAX_AGE_DAYS = 180;
 const CHANGE_EVENT = "pkh:consent";
 
 export type ConsentChoice = "granted" | "denied";
 /** "unknown": not read yet (server render and hydration). "unset": read, and no valid choice is stored. */
 export type ConsentState = ConsentChoice | "unset" | "unknown";
+
+/** The browser asks every site not to track (Global Privacy Control or Do Not Track): never asked, never measured. */
+export function browserAsksNotToTrack(): boolean {
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+  return nav.globalPrivacyControl === true || nav.doNotTrack === "1";
+}
 
 const STORED = /^v(\d+):(granted|denied):(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -74,6 +80,7 @@ export function subscribeConsent(onChange: () => void): () => void {
 }
 
 export function getConsentSnapshot(): ConsentState {
+  if (browserAsksNotToTrack()) return "denied";
   return parseConsent(readRaw(), todayIso());
 }
 

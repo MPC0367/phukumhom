@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Locale } from "@/content/schema";
 import { ANALYTICS_CONFIGURED } from "@/lib/analytics";
 import { href } from "@/lib/routes";
-import { closeConsentPanel, setConsent, type ConsentChoice } from "./consent";
+import { browserAsksNotToTrack, closeConsentPanel, setConsent, type ConsentChoice } from "./consent";
 import { CONSENT_COPY } from "./consent-copy";
 import { useConsent, useConsentPanelOpen } from "./useConsent";
 import styles from "./ConsentBanner.module.css";
@@ -58,6 +58,8 @@ function ConsentPanel({ lang }: { lang: Locale }) {
   };
 
   if (!visible) return null;
+  // Read only once the panel is on screen, which is never on the server.
+  const signal = browserAsksNotToTrack();
 
   return (
     <section ref={panel} className={`${styles.panel} no-print`} aria-labelledby={titleId} tabIndex={-1}>
@@ -65,19 +67,23 @@ function ConsentPanel({ lang }: { lang: Locale }) {
         {copy.title}
       </p>
       <p className={styles.body}>
-        {copy.body}{" "}
+        {signal ? copy.signal : copy.body}{" "}
         <Link href={href(lang, "privacy")} className={styles.link}>
           {copy.privacy}
         </Link>
       </p>
-      {showCurrent ? <p className={styles.current}>{current}</p> : null}
+      {showCurrent && !signal ? <p className={styles.current}>{current}</p> : null}
       <div className={styles.actions}>
-        <button type="button" className={styles.choice} onClick={choose("granted")}>
-          {copy.accept}
-        </button>
-        <button type="button" className={styles.choice} onClick={choose("denied")}>
-          {copy.reject}
-        </button>
+        {signal ? null : (
+          <>
+            <button type="button" className={styles.choice} onClick={choose("granted")}>
+              {copy.accept}
+            </button>
+            <button type="button" className={styles.choice} onClick={choose("denied")}>
+              {copy.reject}
+            </button>
+          </>
+        )}
         {showCurrent ? (
           <button type="button" className={styles.close} onClick={closeConsentPanel}>
             {copy.close}

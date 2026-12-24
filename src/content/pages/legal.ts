@@ -1,4 +1,11 @@
 import type { L } from "@/content/schema";
+import { GA4_MEASUREMENT_ID } from "@/content/site-public";
+
+/** When the measurement wording was last changed; printed on the privacy page once anything is measured. */
+export const PRIVACY_UPDATED = "2026-12-25";
+
+/** The name of Google's second cookie, printed on the privacy page: it carries this site's own measurement id. */
+const GA_COOKIE = `_ga_${(GA4_MEASUREMENT_ID ?? "").replace(/^G-/, "")}`;
 
 /**
  * The Privacy policy and the Website terms (brief sections 18 and 24; audit of 8 October 2026, finding B).
@@ -17,6 +24,8 @@ import type { L } from "@/content/schema";
  *   - a measurement choice in local storage under `pkh_consent`, only if measurement is configured;
  *   - no analytics unless the `analytics` flag is on AND a measurement id is set, and then only after
  *     the visitor agrees;
+ *   - O2's visit counter only if the build names it (NEXT_PUBLIC_O2_COUNTER): no cookies, two small notes in the
+ *     browser, daily totals only. It does not wait for an answer, so the page says so ("counter-on");
  *   - an enquiry composer that sends nothing while `enquiryDelivery` is off: it builds a message in the
  *     browser and copies it; with the flag on it posts the listed fields to the configured endpoint;
  *   - bookings on the booking partner's own page; this site passes only dates and a number of adults;
@@ -34,7 +43,7 @@ import type { L } from "@/content/schema";
  * clause, any hotel policy, and any permission to use the photographs. Third person. No dots or dashes.
  */
 
-export type LegalCondition = "preview" | "official" | "analytics-on" | "analytics-off" | "delivery-on" | "delivery-off" | "host-github-pages" | "host-unspecified";
+export type LegalCondition = "preview" | "official" | "analytics-on" | "analytics-off" | "counter-on" | "delivery-on" | "delivery-off" | "host-github-pages" | "host-unspecified";
 
 export interface LegalBlock {
   /** Printed only when all of these hold; always when omitted. */
@@ -76,7 +85,8 @@ export const privacy = {
     glance: [
       { when: ["preview"], text: "This is a concept preview by O2 Design Studio. It is not operated by Phukumhom Resort." },
       { when: ["analytics-off"], text: "The website does not use analytics or tracking." },
-      { when: ["analytics-on"], text: "Visits are measured only after you agree, and you can change your mind at any time." },
+      { when: ["analytics-on"], text: "Google Analytics runs only if you accept it, and you can change your mind at any time." },
+      { when: ["counter-on"], text: "A visit counter without cookies adds each visit to the day’s totals. It does not know who you are." },
       { when: ["delivery-off"], text: "The enquiry page sends nothing: it prepares a message for you to copy and send yourself." },
       { when: ["delivery-on"], text: "The enquiry form sends what you type to the resort, so the team can reply." },
       { text: "Bookings and payments are made on the booking partner’s page, not on this website." },
@@ -123,10 +133,11 @@ export const privacy = {
         heading: "What is kept in your browser",
         blocks: [
           {
-            text: "One thing, and only if you ask for it: a cookie named pkh_lang, written when you choose a language. It holds the letters th or en, lasts up to a year, and is used to open the website in that language next time. It does not identify you.",
+            text: "A cookie named pkh_lang, only if you ask for it: it is written when you choose a language. It holds the letters th or en, lasts up to a year, and is used to open the website in that language next time. It does not identify you.",
           },
-          { when: ["analytics-on"], text: "Your choice about measurement is kept under the name pkh_consent, together with the date you made it, and is asked again after twelve months." },
-          { text: "You can delete it at any time from your browser’s settings. The website keeps working without it." },
+          { when: ["analytics-on"], text: "Your answer about Google Analytics is kept under the name pkh_consent, with the date you gave it, and is asked again after 180 days. Google Analytics sets two cookies of its own only if you accept; they are described under Measurement." },
+          { when: ["counter-on"], text: "The visit counter keeps two small notes, so that you are counted once: o2c-visit (this visit was already counted; gone when you close the tab) and o2c-day (the day you were last counted; kept until you clear your browser’s data)." },
+          { text: "You can delete these at any time from your browser’s settings. The website keeps working without them." },
         ],
       },
       {
@@ -134,9 +145,12 @@ export const privacy = {
         heading: "Measurement",
         blocks: [
           { when: ["analytics-off"], text: "The website uses no analytics, advertising tags or tracking pixels. If measurement is ever switched on, the website will ask first and load nothing until you agree, and this page will be updated." },
-          { when: ["analytics-on"], text: "With your agreement, the website uses Google Analytics to count visits and to see which pages are useful. Nothing is loaded and nothing is counted until you agree. If you decline, or say nothing, the website works in exactly the same way." },
-          { when: ["analytics-on"], text: "What is recorded: the pages viewed, and a small set of actions such as opening the booking page or pressing a phone link. Dates you choose, messages you write and contact details are never sent to the measurement service." },
-          { when: ["analytics-on"], text: "You can change your choice at any time with the cookie settings link at the foot of every page." },
+          { when: ["analytics-on"], text: "With your agreement, the website uses Google Analytics, a service of Google, to count visits and to see which pages are useful. Nothing is loaded from Google until you accept. If you reject it, or say nothing, the website works in exactly the same way. If your browser sends Global Privacy Control or Do Not Track, the website does not ask and Google Analytics stays off." },
+          { when: ["analytics-on"], text: `If you accept, Google Analytics sets two cookies: _ga, a random number that tells one browser from another, and ${GA_COOKIE}, which keeps the current visit together. Each ends 180 days after your last visit.` },
+          { when: ["analytics-on"], text: "Google receives the address of the page you open, with nothing after it except campaign tags from an advertisement or a post; the website you came from; the time; your browser, kind of device, screen size and language; and an approximate location worked out from your IP address, which Google Analytics does not store. It also learns whether you scroll near the end of a page, and a small set of actions: opening a room page, comparing rooms, opening the booking page, pressing a phone number, the map, LINE or Facebook, and using the stay planner (whether dates were chosen and the number of adults, never the dates). Messages you write and contact details are never sent. Nothing is used for advertising." },
+          { when: ["analytics-on"], text: "The resort decides how this information is used. O2 Design Studio, which looks after the website for the resort, set up Google Analytics and reads its reports on the resort’s behalf. The information is used with your consent under Thailand’s Personal Data Protection Act B.E. 2562 (2019). Google processes it under its data-processing terms, possibly outside Thailand, including in the United States. Google deletes the detailed record after 2 months; the totals in its reports remain." },
+          { when: ["analytics-on"], text: "To change your mind, open Cookie settings at the foot of any page and choose Reject: Google Analytics stops at once and its cookies on this website are deleted. You may also ask the resort to show you, delete or stop using your information, and you may complain to Thailand’s Personal Data Protection Committee." },
+          { when: ["counter-on"], text: "Every page also sends a short count to the visit counter of O2 Design Studio, which runs on Cloudflare, so that the resort can see how many people visit and how many press to book, call, write or open the map. It carries only the page, its language, the website you came from and what was pressed; the counter adds your country and kind of device (phone, tablet or computer), and each of these only adds 1 to that day’s totals. No cookie is set, your IP address is not kept, and nothing says who you are." },
         ],
       },
       {
@@ -212,7 +226,8 @@ export const privacy = {
     glance: [
       { when: ["preview"], text: "เว็บไซต์นี้เป็นเว็บไซต์ตัวอย่างโดย O2 Design Studio ไม่ได้ดำเนินการโดยภูคำหอม รีสอร์ท" },
       { when: ["analytics-off"], text: "เว็บไซต์นี้ไม่ได้ใช้ระบบเก็บสถิติหรือการติดตามใดๆ" },
-      { when: ["analytics-on"], text: "เว็บไซต์จะเก็บสถิติการเข้าชมก็ต่อเมื่อคุณยินยอม และเปลี่ยนใจได้ทุกเมื่อ" },
+      { when: ["analytics-on"], text: "Google Analytics จะทำงานก็ต่อเมื่อคุณยอมรับ และเปลี่ยนใจได้ทุกเมื่อ" },
+      { when: ["counter-on"], text: "ตัวนับผู้เข้าชมที่ไม่ใช้คุกกี้จะบวกการเข้าชมแต่ละครั้งในยอดรวมของวัน โดยไม่รู้ว่าคุณเป็นใคร" },
       { when: ["delivery-off"], text: "หน้าสอบถามไม่ได้ส่งข้อความใดๆ แต่จะเตรียมข้อความไว้ให้คุณคัดลอกไปส่งเอง" },
       { when: ["delivery-on"], text: "แบบฟอร์มสอบถามจะส่งข้อมูลที่กรอกไปยังรีสอร์ท เพื่อให้ทีมงานติดต่อกลับได้" },
       { text: "การจองและการชำระเงินทำในหน้าของผู้ให้บริการระบบจอง ไม่ได้ทำบนเว็บไซต์นี้" },
@@ -246,8 +261,9 @@ export const privacy = {
         id: "storage",
         heading: "สิ่งที่เก็บไว้ในเบราว์เซอร์ของคุณ",
         blocks: [
-          { text: "มีเพียงอย่างเดียว และจะเก็บก็ต่อเมื่อคุณเลือกเอง คือคุกกี้ชื่อ pkh_lang ซึ่งถูกบันทึกเมื่อคุณเลือกภาษา คุกกี้นี้เก็บเพียงตัวอักษร th หรือ en มีอายุไม่เกินหนึ่งปี ใช้เปิดเว็บไซต์เป็นภาษานั้นในครั้งถัดไป และไม่ได้ระบุตัวคุณ" },
-          { when: ["analytics-on"], text: "การตัดสินใจเรื่องการเก็บสถิติจะถูกเก็บไว้ในชื่อ pkh_consent พร้อมวันที่ที่คุณเลือก และจะถามใหม่เมื่อครบสิบสองเดือน" },
+          { text: "คุกกี้ชื่อ pkh_lang ซึ่งจะเก็บก็ต่อเมื่อคุณเลือกเอง โดยถูกบันทึกเมื่อคุณเลือกภาษา คุกกี้นี้เก็บเพียงตัวอักษร th หรือ en มีอายุไม่เกินหนึ่งปี ใช้เปิดเว็บไซต์เป็นภาษานั้นในครั้งถัดไป และไม่ได้ระบุตัวคุณ" },
+          { when: ["analytics-on"], text: "คำตอบของคุณเรื่อง Google Analytics จะถูกเก็บไว้ในชื่อ pkh_consent พร้อมวันที่ที่คุณเลือก และจะถามใหม่เมื่อครบ 180 วัน ส่วน Google Analytics จะตั้งคุกกี้ของตัวเองสองตัวก็ต่อเมื่อคุณยอมรับ ดังที่อธิบายไว้ในหัวข้อการเก็บสถิติ" },
+          { when: ["counter-on"], text: "ตัวนับผู้เข้าชมเก็บบันทึกเล็กๆ สองอย่างเพื่อให้นับคุณเพียงครั้งเดียว ได้แก่ o2c-visit (นับการเข้าชมครั้งนี้แล้ว หายไปเมื่อปิดแท็บ) และ o2c-day (วันที่นับคุณครั้งล่าสุด อยู่จนกว่าคุณจะล้างข้อมูลเบราว์เซอร์)" },
           { text: "คุณลบได้ทุกเมื่อจากการตั้งค่าของเบราว์เซอร์ และเว็บไซต์ยังใช้งานได้ตามปกติ" },
         ],
       },
@@ -256,9 +272,12 @@ export const privacy = {
         heading: "การเก็บสถิติ",
         blocks: [
           { when: ["analytics-off"], text: "เว็บไซต์นี้ไม่ได้ใช้ระบบวิเคราะห์สถิติ แท็กโฆษณา หรือพิกเซลติดตาม หากมีการเปิดใช้การเก็บสถิติในอนาคต เว็บไซต์จะถามก่อนและจะไม่โหลดสิ่งใดจนกว่าคุณจะยินยอม พร้อมทั้งปรับปรุงหน้านี้" },
-          { when: ["analytics-on"], text: "เมื่อคุณยินยอม เว็บไซต์จะใช้ Google Analytics เพื่อนับจำนวนการเข้าชมและดูว่าหน้าใดเป็นประโยชน์ เว็บไซต์จะไม่โหลดและไม่นับสิ่งใดจนกว่าคุณจะยินยอม หากคุณปฏิเสธหรือไม่เลือก เว็บไซต์ยังใช้งานได้เหมือนเดิมทุกประการ" },
-          { when: ["analytics-on"], text: "สิ่งที่บันทึก ได้แก่ หน้าที่เข้าชม และการกระทำบางอย่าง เช่น การเปิดหน้าจองหรือการกดลิงก์โทรศัพท์ ส่วนวันที่ที่เลือก ข้อความที่เขียน และข้อมูลติดต่อ จะไม่ถูกส่งไปยังบริการเก็บสถิติ" },
-          { when: ["analytics-on"], text: "คุณเปลี่ยนการตัดสินใจได้ทุกเมื่อจากลิงก์ตั้งค่าคุกกี้ที่ท้ายทุกหน้า" },
+          { when: ["analytics-on"], text: "เมื่อคุณยินยอม เว็บไซต์จะใช้ Google Analytics ซึ่งเป็นบริการของ Google เพื่อนับจำนวนการเข้าชมและดูว่าหน้าใดเป็นประโยชน์ เว็บไซต์จะไม่โหลดสิ่งใดจาก Google จนกว่าคุณจะยอมรับ หากคุณปฏิเสธหรือไม่เลือก เว็บไซต์ยังใช้งานได้เหมือนเดิมทุกประการ หากเบราว์เซอร์ของคุณส่งสัญญาณ Global Privacy Control หรือ Do Not Track เว็บไซต์จะไม่ถาม และ Google Analytics จะปิดอยู่" },
+          { when: ["analytics-on"], text: `หากคุณยอมรับ Google Analytics จะตั้งคุกกี้สองตัว ได้แก่ _ga ซึ่งเป็นตัวเลขสุ่มที่ใช้แยกเบราว์เซอร์หนึ่งออกจากอีกเบราว์เซอร์หนึ่ง และ ${GA_COOKIE} ซึ่งใช้เชื่อมการเข้าชมครั้งปัจจุบันเข้าด้วยกัน คุกกี้แต่ละตัวหมดอายุ 180 วันหลังการเข้าชมครั้งล่าสุดของคุณ` },
+          { when: ["analytics-on"], text: "Google จะได้รับที่อยู่ของหน้าที่คุณเปิด โดยไม่มีสิ่งใดต่อท้ายนอกจากรหัสแคมเปญจากโฆษณาหรือโพสต์ เว็บไซต์ที่คุณมาจาก เวลา เบราว์เซอร์ ประเภทอุปกรณ์ ขนาดหน้าจอ ภาษา และตำแหน่งโดยประมาณที่คำนวณจากหมายเลข IP ของคุณ ซึ่ง Google Analytics ไม่เก็บไว้ นอกจากนี้ยังได้รับว่าคุณเลื่อนถึงเกือบท้ายหน้าหรือไม่ และการกระทำบางอย่าง ได้แก่ การเปิดหน้าห้องพัก การเปรียบเทียบห้องพัก การเปิดหน้าจอง การกดหมายเลขโทรศัพท์ แผนที่ LINE หรือ Facebook และการใช้ตัวช่วยวางแผนการเข้าพัก (รู้เพียงว่าเลือกวันที่แล้วหรือไม่และจำนวนผู้ใหญ่ ไม่รู้ว่าเป็นวันใด) ข้อความที่เขียนและข้อมูลติดต่อจะไม่ถูกส่ง และไม่มีการใช้เพื่อการโฆษณา" },
+          { when: ["analytics-on"], text: "รีสอร์ทเป็นผู้ตัดสินใจว่าจะใช้ข้อมูลนี้อย่างไร O2 Design Studio ซึ่งดูแลเว็บไซต์ให้รีสอร์ท เป็นผู้ติดตั้ง Google Analytics และดูรายงานแทนรีสอร์ท ข้อมูลนี้ใช้โดยอาศัยความยินยอมของคุณตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 Google ประมวลผลข้อมูลตามข้อกำหนดการประมวลผลข้อมูลของ Google ซึ่งอาจทำนอกประเทศไทย รวมถึงในสหรัฐอเมริกา Google จะลบบันทึกโดยละเอียดหลัง 2 เดือน ส่วนยอดรวมในรายงานจะยังอยู่" },
+          { when: ["analytics-on"], text: "หากเปลี่ยนใจ ให้เปิด “ตั้งค่าคุกกี้” ที่ท้ายหน้าใดก็ได้ แล้วเลือก “ปฏิเสธ” Google Analytics จะหยุดทันที และคุกกี้ของ Google Analytics บนเว็บไซต์นี้จะถูกลบ คุณยังขอให้รีสอร์ทเปิดเผย ลบ หรือหยุดใช้ข้อมูลของคุณได้ และมีสิทธิร้องเรียนต่อคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล" },
+          { when: ["counter-on"], text: "ทุกหน้ายังส่งตัวเลขสั้นๆ ไปที่ตัวนับผู้เข้าชมของ O2 Design Studio ซึ่งทำงานบน Cloudflare เพื่อให้รีสอร์ทรู้ว่ามีคนเข้าเว็บไซต์กี่คน และมีคนกดจอง โทร ส่งข้อความ หรือเปิดแผนที่กี่ครั้ง ข้อมูลที่ส่งมีเพียงหน้าที่เปิด ภาษาของหน้า เว็บไซต์ที่คุณมาจาก และสิ่งที่กด ตัวนับจะเพิ่มประเทศและประเภทอุปกรณ์ (มือถือ แท็บเล็ต หรือคอมพิวเตอร์) แต่ละอย่างเพียงบวกเพิ่มในยอดรวมของวันนั้น ไม่มีการตั้งคุกกี้ ไม่เก็บหมายเลข IP ของคุณ และไม่มีอะไรที่บอกได้ว่าคุณเป็นใคร" },
         ],
       },
       {

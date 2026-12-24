@@ -41,6 +41,9 @@ jobs:
       # The photographs in public/media are committed, so the image pipeline does not run here.
       - name: Static export
         run: node scripts/export-pages.mjs --in-place --base "" --origin "https://www.phukumhom.com" --production
+        env:
+          # Google Analytics, only after a visitor accepts (docs/INTEGRATIONS.md, section 6). Property 571538170.
+          NEXT_PUBLIC_GA4_ID: G-QJYEXK1EZP
 
       - uses: actions/configure-pages@v5
 

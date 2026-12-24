@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { terms } from "@/content/pages/legal";
 import type { LegalCondition } from "@/content/pages/legal";
 import { flag, site } from "@/content/site";
-import { IS_PREVIEW, PREVIEW_HOST } from "@/content/site-public";
+import { IS_PREVIEW, PREVIEW_HOST, VISIT_COUNTER } from "@/content/site-public";
 import { isLocale } from "@/i18n/config";
 import { t } from "@/i18n/ui";
 import { breadcrumbJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -36,6 +36,7 @@ export default async function TermsPage({ params }: Props) {
   const conditions: LegalCondition[] = [
     IS_PREVIEW ? "preview" : "official",
     measuring ? "analytics-on" : "analytics-off",
+    ...(VISIT_COUNTER ? (["counter-on"] as const) : []),
     flag("enquiryDelivery") ? "delivery-on" : "delivery-off",
     PREVIEW_HOST === "github-pages" ? "host-github-pages" : "host-unspecified",
   ];

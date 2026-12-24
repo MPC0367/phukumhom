@@ -154,13 +154,21 @@ A completed booking may only be recorded if the booking provider one day supplie
 - First visit (when configured): a small panel, not a wall. The page, the header and the mobile action bar stay
   usable. **Accept** and **Reject** are the same button style; nothing is pre-selected; scrolling or closing is not consent.
 - The choice is stored in `localStorage` under `pkh_consent` as `v1:granted:YYYY-MM-DD` or `v1:denied:YYYY-MM-DD`
-  (a choice and its date, nothing about the visitor) and asked again after twelve months.
+  (a choice and its date, nothing about the visitor) and asked again after 180 days. A browser that sends
+  Global Privacy Control or Do Not Track is never asked, and counts as **Reject**.
 - **Reject**: nothing is loaded. Booking, enquiries and navigation are unaffected.
 - **Cookie settings** (footer) re-opens the panel, shows the current choice, and offers Close / Escape.
 - Withdrawing after accepting: events stop at once, Google's opt-out flag for the stream is set, storage consent is
   updated to denied and the `_ga*` cookies are removed.
 - Advertising storage, ad user data and ad personalisation are always denied; Google signals are off.
 - Wording is in `src/components/analytics/consent-copy.ts` (both languages; not yet in `docs/glossary.json`).
+
+### Set up on 25 December 2026
+
+Property 571538170, stream G-QJYEXK1EZP, in O2's Google Analytics account: user and event data kept 2 months, Google signals
+off, outbound clicks, site search, forms and history page views off. The number is given only by the public build
+(`.github/workflows/pages.yml`). Google's tag sends the first page view itself and ignores `send_page_view: false`, so the
+site sends only later ones (`gtag.ts`). O2's visit counter is built in but off until `NEXT_PUBLIC_O2_COUNTER` is set.
 
 ### To enable
 

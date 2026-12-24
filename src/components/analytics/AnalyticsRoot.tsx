@@ -56,7 +56,7 @@ function ActiveAnalytics({ lang, measurementId }: { lang: Locale; measurementId:
     // marked as viewed only when the view is really sent, so a cancelled timer leaves nothing behind.
     const timer = window.setTimeout(() => {
       lastViewed = pathname;
-      sendPageView(lang);
+      sendPageView();
       const roomId = roomFromPath(pathname);
       if (roomId) track({ name: "room_view", params: { roomId, locale: lang, page: "room" } });
     }, 0);

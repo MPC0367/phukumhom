@@ -8,6 +8,7 @@ import { BackToTop, ChapterIndex, Footer, Header, MAIN_ID, PlannerDrawer, SkipLi
 import { Intro } from "@/components/site/Intro";
 import shell from "@/components/site/Shell.module.css";
 import { ToastRegion } from "@/components/ui/ToastRegion";
+import { VISIT_COUNTER } from "@/content/site-public";
 import { LOCALES, LOCALE_TAG, isLocale } from "@/i18n/config";
 import { t } from "@/i18n/ui";
 import { lodgingJsonLd, pageMetadata } from "@/lib/seo";
@@ -97,6 +98,7 @@ export default async function LangLayout({ children, params }: Props) {
           <AnalyticsRoot lang={lang} />
           <JsonLd data={lodgingJsonLd(lang)} />
         </MotionProvider>
+        {VISIT_COUNTER ? <script defer src={VISIT_COUNTER.src} data-site={VISIT_COUNTER.site} /> : null}
       </body>
     </html>
   );

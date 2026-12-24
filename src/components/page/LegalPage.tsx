@@ -34,9 +34,11 @@ export interface LegalPageProps {
   route: "privacy" | "terms";
   copy: LegalCopy;
   conditions: LegalCondition[];
+  /** ISO date of the last change to this page's own words, when it is later than the site's date. */
+  updated?: string;
 }
 
-export function LegalPage({ lang, route, copy: c, conditions }: LegalPageProps) {
+export function LegalPage({ lang, route, copy: c, conditions, updated }: LegalPageProps) {
   const ui = t(lang);
   const seo = getSeo(route, lang);
   const applies = (block: { when?: LegalCondition[] }) => !block.when || block.when.every((condition) => conditions.includes(condition));
@@ -59,7 +61,7 @@ export function LegalPage({ lang, route, copy: c, conditions }: LegalPageProps) 
             <Kicker>{c.kicker}</Kicker>
             <h1 className={cx("h1", s.h1)}>{lang === "th" ? keepThai(seo.h1) : seo.h1}</h1>
             <p className={cx("lead", s.intro)}>{preview ? c.intro.preview : c.intro.official}</p>
-            <LastUpdated lang={lang} date={site.lastUpdated} />
+            <LastUpdated lang={lang} date={updated ?? site.lastUpdated} />
           </Reveal>
         </div>
       </Section>
