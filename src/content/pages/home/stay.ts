@@ -1,4 +1,5 @@
 import type { L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Copy for chapter 02 "Stay" (the room stage) and for the room comparison, which the stay page reuses.
@@ -53,7 +54,7 @@ export interface StayCopy {
   };
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.stay", {
   en: {
     kicker: "Choose your stay",
     title: "Stay",
@@ -98,4 +99,4 @@ export const copy = {
       askLink: "สอบถามเรื่องเตียง ที่นอนสำหรับเด็ก และห้องที่เชื่อมถึงกัน",
     },
   },
-} satisfies L<StayCopy>;
+} satisfies L<StayCopy>);

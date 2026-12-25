@@ -11,6 +11,7 @@ import { ToastRegion } from "@/components/ui/ToastRegion";
 import { VISIT_COUNTER } from "@/content/site-public";
 import { LOCALES, LOCALE_TAG, isLocale } from "@/i18n/config";
 import { t } from "@/i18n/ui";
+import { withBase } from "@/lib/base-path";
 import { lodgingJsonLd, pageMetadata } from "@/lib/seo";
 import { fontVariables } from "@/styles/fonts";
 
@@ -52,6 +53,12 @@ import { fontVariables } from "@/styles/fonts";
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
 
+/**
+ * SPINE's Website > Texts shows a page in a frame, and only there does this do anything: the page keeps still,
+ * and its preview is loaded (cms/README.md). For a visitor it is one question, answered no.
+ */
+const SPINE_PREVIEW = `if(window.parent!==window&&/[?&]spine-preview=1(&|$)/.test(location.search)){var m=window.matchMedia.bind(window);window.matchMedia=function(q){return m(/prefers-reduced-motion:\\s*reduce/.test(q)?"all":q)};document.addEventListener("DOMContentLoaded",function(){var s=document.createElement("script");s.src="${withBase("/cms/preview.js")}";document.head.appendChild(s)})}`;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -78,7 +85,8 @@ export default async function LangLayout({ children, params }: Props) {
     // suppressHydrationWarning: the opening's script may set data-intro on <html> before React hydrates.
     <html lang={LOCALE_TAG[lang]} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={shell.body}>
-        {/* First in <body>: its script must run before anything below is painted (Intro.tsx). */}
+        <script dangerouslySetInnerHTML={{ __html: SPINE_PREVIEW }} />
+        {/* Before anything that is painted: its script must run first (Intro.tsx). */}
         <Intro lang={lang} />
         <MotionProvider>
           <span id={TOP_ID} className={shell.top} aria-hidden="true" />

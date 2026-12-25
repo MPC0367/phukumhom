@@ -24,9 +24,8 @@ import s from "./HomeReel.module.css";
 
 /** The line with its one italic word (English only). */
 function withAccent(text: string, accent: string): ReactNode {
-  if (!accent) return text;
-  const at = text.indexOf(accent);
-  if (at < 0) throw new Error(`HomeReel: the accent word "${accent}" is not in the display line.`);
+  const at = accent ? text.indexOf(accent) : -1;
+  if (at < 0) return text; // changed in SPINE, and the word is gone
   return (
     <>
       {text.slice(0, at)}

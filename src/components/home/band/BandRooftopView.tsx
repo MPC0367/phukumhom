@@ -3,6 +3,7 @@ import { getAsset, isBand } from "@/content/assets";
 import { getRoom } from "@/content/rooms";
 import { copy } from "@/content/pages/home/setting";
 import { Parallax, Reveal, SplitReveal } from "@/components/motion";
+import { withAccent } from "@/components/page/text";
 import { RoomName } from "@/components/site/RoomName";
 import { Band, Picture } from "@/components/ui";
 import s from "./BandRooftopView.module.css";
@@ -70,9 +71,7 @@ export function BandRooftopView({ lang }: BandRooftopViewProps) {
             {c.kicker}
           </Reveal>
           <SplitReveal as="p" lang={lang} delay={0.1} className={`statement ${s.line}`}>
-            {lang === "th" ? phrases(c.line.before) : c.line.before}
-            {c.line.accent ? <em>{c.line.accent}</em> : null}
-            {c.line.after}
+            {lang === "th" ? phrases(c.line.text) : withAccent(c.line.text, c.line.accent)}
           </SplitReveal>
         </div>
         <Reveal as="p" variant="fade" delay={0.5} className={s.caption}>

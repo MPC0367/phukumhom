@@ -1,4 +1,5 @@
 import type { GalleryFilter, L, Locale } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Shared interface strings: navigation, actions, labels, short terms, messages, patterns and
@@ -527,7 +528,7 @@ const th: UiStrings = {
   },
 };
 
-export const ui = { th, en } satisfies L<UiStrings>;
+export const ui = /* @__PURE__ */ withSpine("ui", { th, en } satisfies L<UiStrings>);
 
 /** The interface strings for one language. */
 export function t(lang: Locale): UiStrings {

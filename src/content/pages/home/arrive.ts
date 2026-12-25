@@ -1,4 +1,5 @@
 import type { AssetId, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Homepage chapter 07, "Getting here".
@@ -57,7 +58,7 @@ interface ArriveCopy {
   locality: string;
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.arrive", {
   en: {
     kicker: "Getting here",
     title: "Arrive",
@@ -110,4 +111,4 @@ export const copy = {
     },
     locality: "อยู่ที่ตำบลวังกะทะ ฝั่งที่เงียบกว่าของย่านเขาใหญ่",
   },
-} satisfies L<ArriveCopy>;
+} satisfies L<ArriveCopy>);

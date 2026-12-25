@@ -1,4 +1,5 @@
 import type { L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Homepage copy: chapter 01 "The setting" and Band A (the rooftop view between chapters 01 and 02).
@@ -16,14 +17,13 @@ import type { L } from "@/content/schema";
  * `pub(site.checkOut)`, and the captions are the catalogue's own.
  *
  * A sentence with one italic accent word is stored in three parts, so the accent can be an <em> without
- * markup in the copy. Thai is never italic: its `accent` and `after` are empty.
+ * markup in the copy. Thai is never italic: its `accent` is empty.
  */
 
 export interface AccentLine {
-  before: string;
-  /** The single italic word English is allowed. Empty in Thai. */
+  text: string;
+  /** The single italic word English is allowed, as it stands in `text`. Empty in Thai. */
   accent: string;
-  after: string;
 }
 
 export interface SettingCopy {
@@ -52,12 +52,12 @@ export interface SettingCopy {
   };
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.setting", {
   en: {
     kicker: "The setting",
     title: "Garden",
     intro: "Phukumhom is a garden resort in Wang Katha, on the quieter side of the Khao Yai area.",
-    statement: { before: "A garden, a pond and a great deal of ", accent: "sky.", after: "" },
+    statement: { text: "A garden, a pond and a great deal of sky.", accent: "sky." },
     statementMore: "Clay-pink buildings stand among clipped hedges, and each of the three room types has a private rooftop.",
     tiles: {
       label: "The stay at a glance",
@@ -70,14 +70,14 @@ export const copy = {
     openPhoto: "Open photograph",
     band: {
       kicker: "A private rooftop with every room type",
-      line: { before: "Gardens below, open ", accent: "sky", after: " above." },
+      line: { text: "Gardens below, open sky above.", accent: "sky" },
     },
   },
   th: {
     kicker: "รู้จักภูคำหอม",
     title: "สวน",
     intro: "ภูคำหอมเป็นรีสอร์ทกลางสวนในตำบลวังกะทะ ฝั่งที่เงียบกว่าของย่านเขาใหญ่",
-    statement: { before: "สวน สระน้ำ และท้องฟ้ากว้าง", accent: "", after: "" },
+    statement: { text: "สวน สระน้ำ และท้องฟ้ากว้าง", accent: "" },
     statementMore: "อาคารสีชมพูอิฐตั้งอยู่กลางแนวพุ่มไม้เขียว ห้องพักทั้งสามแบบมีดาดฟ้าส่วนตัว",
     tiles: {
       label: "ข้อมูลการเข้าพักโดยสรุป",
@@ -90,7 +90,7 @@ export const copy = {
     openPhoto: "เปิดดูภาพ",
     band: {
       kicker: "ทุกประเภทห้องพักมีดาดฟ้าส่วนตัว",
-      line: { before: "สวนรอบตัว ฟ้ากว้างเหนือดาดฟ้า", accent: "", after: "" },
+      line: { text: "สวนรอบตัว ฟ้ากว้างเหนือดาดฟ้า", accent: "" },
     },
   },
-} satisfies L<SettingCopy>;
+} satisfies L<SettingCopy>);

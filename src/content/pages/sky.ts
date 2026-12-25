@@ -1,5 +1,6 @@
 import type { L } from "@/content/schema";
 import type { Moonlight, MoonPhaseName } from "@/lib/sky";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Every word the clock, the sunset and the moon print (components/motion: Clock, SunsetTime,
@@ -54,7 +55,7 @@ interface SkyCopy {
   };
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("sky", {
   en: {
     time: "{time}",
     localTime: "{time} local time",
@@ -123,6 +124,6 @@ export const copy = {
       note: "คำนวณจากดวงอาทิตย์และข้างขึ้นข้างแรมสำหรับตัวอำเภอปากช่อง เวลาจึงเป็นเวลาโดยประมาณ จะเห็นดาวชัดแค่ไหนขึ้นอยู่กับเมฆในคืนนั้น",
     },
   },
-} satisfies L<SkyCopy>;
+} satisfies L<SkyCopy>);
 
 export type SkyCopyShape = SkyCopy;

@@ -1,4 +1,5 @@
 import type { AssetId, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The Stay page (brief section 9): the wording around the room facts.
@@ -53,7 +54,7 @@ export interface StayPageCopy {
   closingSecondary: string;
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("stay", {
   en: {
     heroKicker: "Rooms",
     statement: "Three kinds of room, each with a balcony and a rooftop of its own.",
@@ -142,4 +143,4 @@ export const copy = {
     },
     closingSecondary: "ติดต่อรีสอร์ท",
   },
-} satisfies L<StayPageCopy>;
+} satisfies L<StayPageCopy>);

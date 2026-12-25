@@ -1,4 +1,5 @@
 import type { AssetId, GalleryFilter, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The Gallery page (brief section 15): the wording around the photographs.
@@ -50,7 +51,7 @@ export interface GalleryPageCopy {
   gridLabel: string;
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("gallery", {
   en: {
     heroKicker: "Gallery",
     statement: "The rooms, the rooftops and the gardens, one frame at a time.",
@@ -85,4 +86,4 @@ export const copy = {
     room: "ห้อง {room} {caption}",
     gridLabel: "ภาพบรรยากาศของรีสอร์ท",
   },
-} satisfies L<GalleryPageCopy>;
+} satisfies L<GalleryPageCopy>);

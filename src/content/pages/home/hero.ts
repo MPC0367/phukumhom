@@ -1,4 +1,5 @@
 import type { L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The homepage hero: every word in it that is not already a shared interface string.
@@ -27,7 +28,7 @@ import type { L } from "@/content/schema";
 interface HeroCopy {
   /** The second half of the <h1>: where the resort is. The first half is the resort's name, from src/content/site.ts. */
   locality: string;
-  /** The display line, as its two lines. `second` is followed directly by `accent`, which English italicises. */
+  /** The display line, as its two lines. `accent` is the word of `second` that English italicises. */
   line: { first: string; second: string; accent: string };
   supporting: string;
   /** The small line inside the phone "Plan your stay" pill: what the planner asks for. */
@@ -44,10 +45,10 @@ interface HeroCopy {
   };
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.hero", {
   en: {
     locality: "Wang Katha, Pak Chong",
-    line: { first: "A little closer", second: "to ", accent: "nature." },
+    line: { first: "A little closer", second: "to nature.", accent: "nature." },
     supporting: "Garden stays and private rooftops in Wang Katha, on the quieter side of the Khao Yai area.",
     planHint: "Dates and guests",
     scroll: "Scroll",
@@ -73,6 +74,6 @@ export const copy = {
       play: "เล่นภาพต่อ",
     },
   },
-} satisfies L<HeroCopy>;
+} satisfies L<HeroCopy>);
 
 export type HeroCopyShape = HeroCopy;

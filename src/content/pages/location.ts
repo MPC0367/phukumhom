@@ -1,4 +1,5 @@
 import type { AssetId, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The Location page (brief section 13): the wording around the address, the map link and arrival.
@@ -49,7 +50,7 @@ export interface LocationPageCopy {
   };
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("location", {
   en: {
     heroKicker: "Location",
     statement: "In Wang Katha, on the quieter side of the Khao Yai area.",
@@ -112,4 +113,4 @@ export const copy = {
       questionsHeading: "คำถามเรื่องการเดินทาง",
     },
   },
-} satisfies L<LocationPageCopy>;
+} satisfies L<LocationPageCopy>);

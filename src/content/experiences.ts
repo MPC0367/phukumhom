@@ -1,4 +1,5 @@
 import { fact, unknown, type Experience, type L } from "./schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Time around the resort: four editorial entries and one activity the resort itself named.
@@ -20,7 +21,7 @@ import { fact, unknown, type Experience, type L } from "./schema";
 const noTimetable = (what: string): Experience["availability"] =>
   unknown<L>(`Editorial entry: ${what} No hours, season or timetable is published by any source.`);
 
-export const experiences: Experience[] = [
+export const experiences: Experience[] = /* @__PURE__ */ withSpine("doing", [
   {
     id: "gardens-and-pond",
     theme: "gardens",
@@ -130,4 +131,4 @@ export const experiences: Experience[] = [
     notes: unknown<L>("One undated legacy page is the only source. Never 'organic', 'pesticide-free' or 'farm-to-table' (DG-06).", ["S-09"]),
     editorial: true,
   },
-];
+]);

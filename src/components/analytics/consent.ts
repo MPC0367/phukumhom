@@ -79,7 +79,13 @@ export function subscribeConsent(onChange: () => void): () => void {
   };
 }
 
+/** Shown inside another page's frame, as SPINE's Website > Texts does: never asked, never measured, nothing stored or deleted. */
+function insideAFrame(): boolean {
+  return window.parent !== window;
+}
+
 export function getConsentSnapshot(): ConsentState {
+  if (insideAFrame()) return "unknown";
   if (browserAsksNotToTrack()) return "denied";
   return parseConsent(readRaw(), todayIso());
 }

@@ -1,4 +1,5 @@
 import type { AssetId, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Homepage chapter 04, "Garden and table": the wording around the facts.
@@ -40,7 +41,7 @@ export interface TableCopy {
   reelNote: string;
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.table", {
   en: {
     kicker: "Garden and table",
     title: "Table",
@@ -63,7 +64,7 @@ export const copy = {
     reelHint: "ลากเพื่อเลื่อนดู",
     reelNote: "จานอาหาร เครื่องดื่ม และแปลงผักที่ถ่ายไว้ในรีสอร์ท ส่วนเมนูของวันนี้ สอบถามทีมงานได้",
   },
-} satisfies L<TableCopy>;
+} satisfies L<TableCopy>);
 
 /** The dining pavilion at dusk: legacy 01_25, catalogued for "dining" and "band". */
 export const PAVILION: AssetId = "open-dining-pavilion-lawn-dusk";

@@ -17,8 +17,8 @@ import s from "./HomeGrounds.module.css";
  *
  * THE TILES are four entries of src/content/experiences.ts, in TILE_IDS order: the gardens and the
  * pond, the private rooftop, the shared pool, stargazing. Name, photograph and
- * facts are read from there; the one sentence a tile prints is an excerpt of the entry's description,
- * checked here character for character (see content/pages/home/grounds.ts).
+ * facts are read from there; the one sentence a tile prints is an excerpt of the entry's description
+ * (content/pages/home/grounds.ts). Either can be changed in SPINE, so they are no longer held to the letter.
  *
  * A tile listed in DRAWN_TILES shows a drawn night sky in place of its photograph (no real one exists yet).
  *
@@ -65,11 +65,7 @@ export function HomeGrounds({ lang }: { lang: Locale }) {
   const tiles = TILE_IDS.map((id) => {
     const entry = experiences.find((e) => e.id === id);
     if (!entry || !entry.asset) throw new Error(`HomeGrounds: experiences.ts has no entry with a photograph for "${id}".`);
-    const excerpt = c.excerpts[id];
-    if (!entry.description[lang].includes(excerpt)) {
-      throw new Error(`HomeGrounds: the ${lang} sentence for "${id}" is no longer part of that entry's description in experiences.ts.`);
-    }
-    return { id, name: entry.name[lang], asset: entry.asset, excerpt, arranged: pub(entry.bookingRequired) === true };
+    return { id, name: entry.name[lang], asset: entry.asset, excerpt: c.excerpts[id], arranged: pub(entry.bookingRequired) === true };
   });
 
   return (

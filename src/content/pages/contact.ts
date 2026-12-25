@@ -1,4 +1,5 @@
 import type { AssetId, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The Contact page (brief section 17; audit of 8 October 2026, finding C): the wording around the
@@ -102,7 +103,7 @@ export interface ContactPageCopy {
   };
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("contact", {
   en: {
     heroKicker: "Contact",
     statement: "Call, chat on LINE, or put your question in a few lines.",
@@ -255,4 +256,4 @@ export const copy = {
       },
     },
   },
-} satisfies L<ContactPageCopy>;
+} satisfies L<ContactPageCopy>);

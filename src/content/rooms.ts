@@ -1,4 +1,5 @@
 import { fact, unknown, type Amenity, type AmenityId, type AssetId, type Fact, type L, type Room, type RoomId, type SourceId } from "./schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The three room categories (RESEARCH RM-01) and the six in-room amenities that may be listed (RM-21).
@@ -160,7 +161,7 @@ const access = (stepsNote: string): Room["access"] => ({
 
 /* ───────────── Rooms ───────────── */
 
-export const rooms: Room[] = [
+export const rooms: Room[] = /* @__PURE__ */ withSpine("rooms", [
   {
     id: "deluxe-balcony",
     order: 1,
@@ -394,7 +395,7 @@ export const rooms: Room[] = [
     },
     alternatives: ["deluxe-bathtub", "deluxe-balcony"],
   },
-];
+]);
 
 const byId = new Map<RoomId, Room>(rooms.map((r) => [r.id, r]));
 

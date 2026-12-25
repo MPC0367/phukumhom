@@ -169,7 +169,8 @@ export function StarNights({ lang, className }: StarNightsProps) {
                 <div className={s.item}>
                   <dt className="eyebrow">{n.moon}</dt>
                   <dd>
-                    <Figure pattern={n.lit.replace("{pct}%", "{v}")} value={`${Math.round(night.moon.illumination * 100)}%`} />
+                    {/* the sign is part of the figure where the words have it; words typed in SPINE may say "percent" instead */}
+                    <Figure pattern={n.lit.replace(/\{pct\}%?/, "{v}")} value={`${Math.round(night.moon.illumination * 100)}${n.lit.includes("{pct}%") ? "%" : ""}`} />
                   </dd>
                 </div>
               </dl>

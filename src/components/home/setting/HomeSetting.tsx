@@ -5,6 +5,7 @@ import { getRoom, rooms } from "@/content/rooms";
 import { site } from "@/content/site";
 import { copy } from "@/content/pages/home/setting";
 import { CountUp, MediaReveal, Parallax, Reveal, SplitReveal } from "@/components/motion";
+import { withAccent } from "@/components/page/text";
 import { RoomName } from "@/components/site/RoomName";
 import { Chapter, LightboxRoot, LightboxTrigger, Picture, TextLink, Tile, TileRow, lightboxItems, lightboxLabels } from "@/components/ui";
 import { t } from "@/i18n/ui";
@@ -87,9 +88,7 @@ export function HomeSetting({ lang, divider = false }: HomeSettingProps) {
       }
     >
       <SplitReveal as="p" lang={lang} className={`statement ${s.statement}`}>
-        {c.statement.before}
-        {c.statement.accent ? <em>{c.statement.accent}</em> : null}
-        {c.statement.after} {c.statementMore}
+        {withAccent(c.statement.text, c.statement.accent)} {c.statementMore}
       </SplitReveal>
 
       {hasTiles ? (

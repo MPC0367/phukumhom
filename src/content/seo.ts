@@ -1,5 +1,6 @@
 import type { RouteId } from "@/lib/routes";
 import type { L, Locale, PageSeo, RoomId } from "./schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Per-route search metadata: the plain-words <h1>, the complete <title> and the meta description,
@@ -26,10 +27,10 @@ import type { L, Locale, PageSeo, RoomId } from "./schema";
 export const brandSuffix: L = { en: "| Phukumhom Resort", th: "| ภูคำหอม รีสอร์ท" };
 
 /** The 404 page: served with a 404 status and never indexed, so it carries a title and a heading only. */
-export const notFoundSeo: L<{ title: string; h1: string }> = {
+export const notFoundSeo: L<{ title: string; h1: string }> = /* @__PURE__ */ withSpine("lost", {
   en: { title: "Page not found: rooms, location, contact | Phukumhom Resort", h1: "Page not found" }, // 59
   th: { title: "ไม่พบหน้าที่ต้องการ ดูห้องพักหรือที่ตั้ง | ภูคำหอม รีสอร์ท", h1: "ไม่พบหน้าที่ต้องการ" }, // 58
-};
+});
 
 export type SeoKey =
   | "home"
@@ -47,7 +48,7 @@ export type SeoKey =
   | "terms"
   | "gatherings";
 
-export const seo: Record<SeoKey, L<PageSeo>> = {
+export const seo: Record<SeoKey, L<PageSeo>> = /* @__PURE__ */ withSpine("seo", {
   home: {
     en: {
       h1: "Phukumhom, a Khao Yai resort with private rooftops",
@@ -216,7 +217,7 @@ export const seo: Record<SeoKey, L<PageSeo>> = {
       description: "กำลังวางแผนงานเลี้ยงครอบครัวหรืองานฉลองเล็กๆ ในย่านเขาใหญ่ใช่ไหม บอกวันที่และจำนวนคนกับทีมงานภูคำหอม แล้วสอบถามได้เลยว่ารีสอร์ทรองรับงานแบบใดได้บ้าง", // 148
     },
   },
-};
+});
 
 /** Pages kept out of the index whatever their flag says (the gatherings template). */
 export const noindex: SeoKey[] = ["gatherings"];
@@ -246,7 +247,7 @@ export interface InternalLink {
 }
 
 /** For each page, the onward links its prose should carry (docs/seo-map.md §5). */
-export const internalLinks: Record<SeoKey, InternalLink[]> = {
+export const internalLinks: Record<SeoKey, InternalLink[]> = /* @__PURE__ */ withSpine("links", {
   home: [
     { to: { id: "stay" }, anchor: { en: "compare the three room types", th: "เปรียบเทียบห้องพักทั้งสามแบบ" } },
     { to: { id: "room", room: "executive-pool-spa" }, anchor: { en: "the room with a spa tub on its rooftop", th: "ห้องที่มีอ่างแช่ตัวบนดาดฟ้า" } },
@@ -340,4 +341,4 @@ export const internalLinks: Record<SeoKey, InternalLink[]> = {
     { to: { id: "location" }, anchor: { en: "where to send your guests", th: "ที่ตั้งสำหรับส่งให้แขกที่มาร่วมงาน" } },
     { to: { id: "experiences" }, anchor: { en: "the garden setting", th: "บรรยากาศสวนของรีสอร์ท" } },
   ],
-};
+});

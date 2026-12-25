@@ -1,4 +1,5 @@
 import type { L, NearbyPlace } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Homepage chapter 06, "Around Khao Yai", and the words of the places list it holds.
@@ -32,7 +33,7 @@ interface NearbyCopy {
   locationLink: string;
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.nearby", {
   en: {
     kicker: "Places to visit",
     title: { accent: "Around", rest: "Khao Yai" },
@@ -45,7 +46,7 @@ export const copy = {
     intro: "สำหรับวันที่อยากออกไปเที่ยวนอกรีสอร์ท แต่ละแห่งมีหน้าเว็บของตัวเอง ควรเปิดดูก่อนออกเดินทาง",
     locationLink: "ที่ตั้งและการเดินทาง",
   },
-} satisfies L<NearbyCopy>;
+} satisfies L<NearbyCopy>);
 
 interface PlacesCopy {
   /** Names the list for assistive technology. The contract's own heading. */
@@ -67,7 +68,7 @@ interface PlacesCopy {
   note: string;
 }
 
-export const places = {
+export const places = /* @__PURE__ */ withSpine("home.places", {
   en: {
     heading: "Places to visit around Khao Yai",
     filterLabel: "Show places by kind",
@@ -90,6 +91,6 @@ export const places = {
     newTab: "เปิดในแท็บใหม่",
     note: "รีสอร์ทอยู่ในย่านเขาใหญ่ ไม่ได้อยู่ในเขตอุทยานแห่งชาติเขาใหญ่",
   },
-} satisfies L<PlacesCopy>;
+} satisfies L<PlacesCopy>);
 
 export type { PlacesCopy };

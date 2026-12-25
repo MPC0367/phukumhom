@@ -1,4 +1,5 @@
 import type { L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Homepage chapter 05, "Around the resort": the wording around four tiles.
@@ -7,11 +8,11 @@ import type { L } from "@/content/schema";
  * which the resort named itself, takes the kitchen garden's place; that garden stays on Experiences and
  * Dining): their names,
  * photographs and facts are read from there. What is here is the frame around them, and for each tile
- * the ONE sentence of that entry's description the tile prints.
+ * the ONE sentence the tile prints.
  *
- * Each `excerpts` string must be found, character for character, inside the entry's description in
- * experiences.ts. HomeGrounds checks this when it renders and fails loudly if it is not, so a tile can
- * never say something the content record does not (BUILD-CONTRACT section 2: no second truth).
+ * Each `excerpts` string began as a sentence of the entry's description in experiences.ts. Both can be
+ * changed in SPINE (cms/README.md), so they no longer have to match; the one about the night sky is
+ * locked there. When you change one by hand, read the other: they must not contradict each other.
  *
  * Truth notes:
  * - Stargazing is the one activity named (the resort's own message, S-40). No timetable or charge is named.
@@ -49,7 +50,7 @@ export interface GroundsCopy {
   ask: string;
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.grounds", {
   en: {
     kicker: "Time around the resort",
     title: "Grounds",
@@ -76,4 +77,4 @@ export const copy = {
     byArrangement: "ต้องนัดล่วงหน้า สอบถามทีมงานได้",
     ask: "สอบถามทีมงานได้ว่าช่วงที่เข้าพักมีอะไรเปิดให้บริการบ้าง",
   },
-} satisfies L<GroundsCopy>;
+} satisfies L<GroundsCopy>);

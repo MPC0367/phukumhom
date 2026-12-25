@@ -1,4 +1,5 @@
 import type { L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Homepage copy: chapter 03 "The rooftop", the band whose colours follow the time of day.
@@ -75,7 +76,7 @@ export interface RooftopCopy {
   keep: readonly string[];
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.rooftop", {
   en: {
     kicker: "The rooftop",
     title: "Evening",
@@ -116,4 +117,4 @@ export const copy = {
     skyLabel: "ท้องฟ้าที่ปากช่องวันนี้",
     keep: ["ดาดฟ้าส่วนตัว", "อ่างแช่ตัว", "สระว่ายน้ำ", "กลางแจ้ง", "ส่วนกลาง", "ห้องพัก", "ดาดฟ้า", "ทรงกลม", "นอนแช่", "รีสอร์ท", "แถบเวลา", "กลางวัน", "พลบค่ำ", "ช่วงเวลา", "ฟ้าเปิด", "ดูดาว", "ปากช่อง", "โดยประมาณ"],
   },
-} satisfies L<RooftopCopy>;
+} satisfies L<RooftopCopy>);

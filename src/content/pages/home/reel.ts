@@ -1,4 +1,5 @@
 import type { AssetId, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Homepage Band B, "the reel": a sand band with twelve photographs drifting past.
@@ -27,7 +28,7 @@ export interface ReelCopy {
   open: string;
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.reel", {
   en: {
     kicker: "Gallery",
     line: "The garden, the rooftops and the rooms, one frame at a time.",
@@ -46,7 +47,7 @@ export const copy = {
     hint: "ลากเพื่อเลื่อนดู",
     open: "ดูภาพทั้งหมด",
   },
-} satisfies L<ReelCopy>;
+} satisfies L<ReelCopy>);
 
 /**
  * Twelve frames, in drifting order: day and dusk in turn, a wide frame beside a narrow one, and the

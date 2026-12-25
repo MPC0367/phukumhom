@@ -1,4 +1,5 @@
 import type { AssetId, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The Dining page (brief section 11): the wording around the dining facts.
@@ -83,7 +84,7 @@ export interface DiningPageCopy {
   reel: { kicker: string; line: string; accent: string; lead: string; label: string; hint: string };
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("dining", {
   en: {
     heroKicker: "Dining",
     statement: "An open pavilion on the lawn, and a kitchen garden that follows the season.",
@@ -188,4 +189,4 @@ export const copy = {
       hint: "ลากเพื่อเลื่อนดู",
     },
   },
-} satisfies L<DiningPageCopy>;
+} satisfies L<DiningPageCopy>);

@@ -1,4 +1,5 @@
 import type { AssetId, FaqItem, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The FAQ page (brief section 18): the wording around the questions.
@@ -41,7 +42,7 @@ export interface FaqPageCopy {
   ask: { kicker: string; heading: string; lead: string };
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("faq", {
   en: {
     heroKicker: "FAQ",
     statement: "Plain answers before you book, and someone to ask when a question is your own.",
@@ -98,4 +99,4 @@ export const copy = {
       lead: "หากไม่พบคำถามของคุณในหน้านี้ สอบถามทีมงานได้เลย จะโทร แชตทาง LINE ติดต่อทาง Facebook หรือเตรียมข้อความไว้ในหน้าติดต่อรีสอร์ทก็ได้",
     },
   },
-} satisfies L<FaqPageCopy>;
+} satisfies L<FaqPageCopy>);

@@ -1,4 +1,5 @@
 import { isPublishable, type NearbyPlace } from "./schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Places to visit around Khao Yai — the rows of docs/nearby.json, with their status.
@@ -12,7 +13,7 @@ import { isPublishable, type NearbyPlace } from "./schema";
  * `publishedNearby` only. Rows are ordered by group (vineyards, temples, nature, cafes) so the list can
  * be rendered as it stands.
  */
-export const nearby: NearbyPlace[] = [
+export const nearby: NearbyPlace[] = /* @__PURE__ */ withSpine("around", [
   /* ───────────── Vineyards ───────────── */
   {
     id: "alcidini-winery",
@@ -109,7 +110,7 @@ export const nearby: NearbyPlace[] = [
     status: "needs-confirmation",
     sources: ["S-31", "S-38"],
   },
-];
+]);
 
 /** The only list a guest page renders: five places, in group order. */
 export const publishedNearby: NearbyPlace[] = nearby.filter((place) => isPublishable(place.status));

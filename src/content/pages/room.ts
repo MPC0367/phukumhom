@@ -1,4 +1,5 @@
 import type { L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The room page template (brief section 10; audit of 8 October 2026, finding D): the wording around one
@@ -64,7 +65,7 @@ export interface RoomPageCopy {
   closingSecondary: string;
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("room", {
   en: {
     facts: {
       heading: "At a glance",
@@ -147,4 +148,4 @@ export const copy = {
     },
     closingSecondary: "ห้องพักทั้งหมด",
   },
-} satisfies L<RoomPageCopy>;
+} satisfies L<RoomPageCopy>);

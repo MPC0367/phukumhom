@@ -4,6 +4,7 @@ import { flag } from "@/content/site";
 import { reviews } from "@/content/reviews";
 import { copy } from "@/content/pages/home/closing";
 import { Reveal, SplitReveal } from "@/components/motion";
+import { withAccent } from "@/components/page/text";
 import { Phrases } from "@/components/places/Phrases";
 import { BookingLink } from "@/components/site";
 import { Button } from "@/components/ui/Button";
@@ -81,13 +82,7 @@ export function HomeClosing({ lang, secondary }: HomeClosingProps) {
         <SplitReveal as="p" lang={lang} className={cx("hero-line", styles.line)}>
           {c.line.first}
           <br />
-          {c.line.second}
-          {c.line.accent ? (
-            <>
-              {" "}
-              <em>{c.line.accent}</em>
-            </>
-          ) : null}
+          {withAccent(c.line.second, c.line.accent)}
         </SplitReveal>
 
         <div className={styles.foot}>

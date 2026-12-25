@@ -1,4 +1,5 @@
 import { fact, unknown, type Fact, type L, type SourceId, type Status } from "./schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Dining and the kitchen garden.
@@ -32,7 +33,7 @@ export interface DiningContent {
   };
 }
 
-export const dining: DiningContent = {
+export const dining: DiningContent = /* @__PURE__ */ withSpine("food", {
   // DG-02
   restaurantName: unknown<L>(
     "Candidates conflict and no resort channel names it: our report S-27 gives 'Sala Thong' (ศาลาทอง) without a source; Trip.com shows 'Sala Thongkum'. Guest copy says 'the resort's restaurant'. Owner question Q-24.",
@@ -85,4 +86,4 @@ export const dining: DiningContent = {
       ],
     },
   },
-};
+});

@@ -1,10 +1,11 @@
 import type { L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The homepage's closing band.
  *
  * The line is glossary home.closing, word for word, kept in the pieces the band sets on separate lines:
- *   EN  "Pick your dates." / "The garden will be" + "here."   (the last word is the one italic accent)
+ *   EN  "Pick your dates." / "The garden will be here."   (the last word is the one italic accent)
  *   TH  "เลือกวันที่สะดวก" / "แล้วมาพักกลางสวน"                    (no accent: Thai is never italic)
  * The buttons are glossary actions.checkAvailability and actions.exploreRooms; the note under them is
  * glossary phrases.bookingPartnerNotice; "Read guest reviews" is glossary actions.readReviews.
@@ -40,10 +41,10 @@ interface ClosingCopy {
   };
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("home.closing", {
   en: {
     heading: "Plan your stay",
-    line: { first: "Pick your dates.", second: "The garden will be", accent: "here." },
+    line: { first: "Pick your dates.", second: "The garden will be here.", accent: "here." },
     availability: "Check availability",
     rooms: "Explore rooms",
     bookingNote: "Booking is completed on the page of the resort’s booking partner. Your browser’s back button brings you back here.",
@@ -65,4 +66,4 @@ export const copy = {
       opensMaps: "เปิด Google Maps",
     },
   },
-} satisfies L<ClosingCopy>;
+} satisfies L<ClosingCopy>);

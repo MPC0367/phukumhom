@@ -29,9 +29,8 @@ import s from "./HomeTable.module.css";
 
 /** The statement with its one italic word (English only). */
 function withAccent(text: string, accent: string): ReactNode {
-  if (!accent) return text;
-  const at = text.indexOf(accent);
-  if (at < 0) throw new Error(`HomeTable: the accent word "${accent}" is not in the kitchen-garden statement.`);
+  const at = accent ? text.indexOf(accent) : -1;
+  if (at < 0) return text; // changed in SPINE, and the word is gone
   return (
     <>
       {text.slice(0, at)}

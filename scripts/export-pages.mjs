@@ -30,6 +30,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { serveForSpine } from "../cms/kit/content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
@@ -177,6 +178,9 @@ const out = path.join(tree, "out");
   }
 })(out);
 if (!fs.existsSync(path.join(out, "th", "index.html"))) throw new Error("export produced no /th/index.html");
+
+// The list of texts SPINE reads, their revisions, and its preview (cms/README.md).
+serveForSpine(root, out);
 
 // Underscore folders (_next) are only served when Jekyll is switched off.
 fs.writeFileSync(path.join(out, ".nojekyll"), "");

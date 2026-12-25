@@ -1,4 +1,5 @@
 import type { AssetId, L } from "@/content/schema";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * The Experiences page, "Around the resort" (brief section 12): the wording around the entries in
@@ -59,7 +60,7 @@ export interface ExperiencesPageCopy {
   open: string;
 }
 
-export const copy = {
+export const copy = /* @__PURE__ */ withSpine("experiences", {
   en: {
     heroKicker: "Around the resort",
     statement: "Gardens to walk, a pond to sit by, and a dark sky for the stars.",
@@ -166,4 +167,4 @@ export const copy = {
     },
     open: "เปิดดูภาพ {caption}",
   },
-} satisfies L<ExperiencesPageCopy>;
+} satisfies L<ExperiencesPageCopy>);

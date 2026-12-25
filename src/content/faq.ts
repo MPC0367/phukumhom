@@ -2,6 +2,7 @@ import type { RouteId } from "@/lib/routes";
 import { POOL_SPA_CLARIFICATION } from "./rooms";
 import { pub, type FaqItem, type L, type RouteRef } from "./schema";
 import { propertyFacts, site } from "./site";
+import { withSpine } from "@/content/website-texts";
 
 /**
  * Frequently asked questions (brief §18).
@@ -25,6 +26,7 @@ import { propertyFacts, site } from "./site";
 /** Keeps every onward link pointing at a route that exists. */
 const to = (id: RouteId, extra: Omit<RouteRef, "id"> = {}): RouteRef => ({ id, ...extra });
 
+/* Used as { ...ASK_THE_RESORT }: a copy each, so that the link under one answer can be changed in SPINE without the others. */
 const ASK_THE_RESORT: L = { en: "Ask the resort", th: "สอบถามรีสอร์ท" };
 const CONTACT_THE_RESORT: L = { en: "Contact the resort", th: "ติดต่อรีสอร์ท" };
 
@@ -93,7 +95,7 @@ const wifiItems: FaqItem[] =
       ]
     : [];
 
-export const faq: FaqItem[] = [
+export const faq: FaqItem[] = /* @__PURE__ */ withSpine("answers", [
   /* ───────────── Stay ───────────── */
   {
     id: "check-in-out",
@@ -103,14 +105,14 @@ export const faq: FaqItem[] = [
       en: [checkInOutAnswer.en, "If your travel plans do not fit those times, ask the resort before you set out."],
       th: [checkInOutAnswer.th, "หากเวลาเดินทางไม่ตรงกับช่วงนี้ สอบถามรีสอร์ทก่อนออกเดินทางได้"],
     },
-    link: { route: to("contact"), label: ASK_THE_RESORT },
+    link: { route: to("contact"), label: { ...ASK_THE_RESORT } },
   },
   {
     id: "pets",
     group: "stay",
     question: { en: "Can I bring a pet?", th: "พาสัตว์เลี้ยงเข้าพักได้หรือไม่?" },
     answer: { en: [petsAnswer.en], th: [petsAnswer.th] },
-    link: { route: to("contact"), label: ASK_THE_RESORT },
+    link: { route: to("contact"), label: { ...ASK_THE_RESORT } },
   },
 
   /* ───────────── Rooms ───────────── */
@@ -154,7 +156,7 @@ export const faq: FaqItem[] = [
         "ทางขึ้นดาดฟ้าของห้องที่สนใจเป็นแบบใด สอบถามรีสอร์ทได้ หากมีข้อจำกัดเรื่องขั้นบันได ระยะทางเดิน หรือการเคลื่อนไหว ติดต่อรีสอร์ทเพื่อพูดคุยเป็นการส่วนตัวก่อนจองได้",
       ],
     },
-    link: { route: to("contact", { query: { type: "stay" } }), label: ASK_THE_RESORT },
+    link: { route: to("contact", { query: { type: "stay" } }), label: { ...ASK_THE_RESORT } },
   },
   {
     id: "children-extra-beds",
@@ -171,7 +173,7 @@ export const faq: FaqItem[] = [
         "เรื่องเตียงเสริม เตียงเด็ก และการจัดห้องสำหรับครอบครัว สอบถามรีสอร์ทก่อนจองได้ โดยแจ้งวันที่ต้องการเข้าพักไปด้วย",
       ],
     },
-    link: { route: to("contact", { query: { type: "stay" } }), label: ASK_THE_RESORT },
+    link: { route: to("contact", { query: { type: "stay" } }), label: { ...ASK_THE_RESORT } },
   },
 
   /* ───────────── Dining ───────────── */
@@ -194,7 +196,7 @@ export const faq: FaqItem[] = [
       en: ["Yes, the resort has its own restaurant.", "For opening times and what is being served during your stay, ask the team."],
       th: ["รีสอร์ทมีร้านอาหารของตัวเอง", "เวลาเปิดและรายการอาหารในช่วงที่เข้าพัก สอบถามทีมงานได้"],
     },
-    link: { route: to("contact", { query: { type: "dining" } }), label: ASK_THE_RESORT },
+    link: { route: to("contact", { query: { type: "dining" } }), label: { ...ASK_THE_RESORT } },
   },
 
   /* ───────────── Booking ───────────── */
@@ -251,7 +253,7 @@ export const faq: FaqItem[] = [
         "แจ้งวันที่ จำนวนคน และลักษณะงานที่ต้องการกับทีมงาน แล้วสอบถามว่ารีสอร์ทรองรับได้แบบใดบ้าง หากต้องการจองหลายห้องเอง เพิ่มจำนวนห้องได้ในหน้าจอง",
       ],
     },
-    link: { route: to("contact", { query: { type: "group" } }), label: CONTACT_THE_RESORT },
+    link: { route: to("contact", { query: { type: "group" } }), label: { ...CONTACT_THE_RESORT } },
   },
 
   /* ───────────── Arrival ───────────── */
@@ -290,7 +292,7 @@ export const faq: FaqItem[] = [
       th: [parkingAnswer.th, "หากเดินทางมาหลายคันหรือใช้รถขนาดใหญ่ แจ้งรีสอร์ทก่อนเดินทางได้"],
     },
     // A route to the resort only when the answer is itself a route.
-    ...(freeParking === true ? {} : { link: { route: to("contact"), label: ASK_THE_RESORT } }),
+    ...(freeParking === true ? {} : { link: { route: to("contact"), label: { ...ASK_THE_RESORT } } }),
   },
 
   /* ───────────── Property ───────────── */
@@ -347,6 +349,6 @@ export const faq: FaqItem[] = [
         "เล่าให้ทีมงานฟังว่าต้องการอะไรในทางปฏิบัติ เช่น ขึ้นลงบันไดได้มากน้อยแค่ไหน โดยไม่จำเป็นต้องบอกข้อมูลสุขภาพ",
       ],
     },
-    link: { route: to("contact"), label: CONTACT_THE_RESORT },
+    link: { route: to("contact"), label: { ...CONTACT_THE_RESORT } },
   },
-];
+]);

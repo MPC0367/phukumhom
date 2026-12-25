@@ -311,9 +311,9 @@
   max-width: 27em;
 }
 
-/* A Thai phrase is never broken inside (see phrases() in HomeHero.tsx). */
+/* A Thai phrase stays whole (see phrases() in HomeHero.tsx) unless it is wider than the screen by itself. */
 .phrase {
-  white-space: nowrap;
+  display: inline-block;
 }
 
 /* ── Actions ── */

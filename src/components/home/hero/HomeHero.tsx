@@ -5,6 +5,7 @@ import { copy } from "@/content/pages/home/hero";
 import { getRoom } from "@/content/rooms";
 import { site } from "@/content/site";
 import { Clock, SplitReveal, SunsetTime } from "@/components/motion";
+import { withAccent } from "@/components/page/text";
 import { BookingLink, RoomName, StayPlanner } from "@/components/site";
 import { Button, Icon, Picture, Rule, cx } from "@/components/ui";
 import { t } from "@/i18n/ui";
@@ -135,8 +136,7 @@ export function HomeHero({ lang }: { lang: Locale }) {
                 {c.line.first}
               </SplitReveal>{" "}
               <SplitReveal as="span" lang={lang} trigger="loader" delay={LINE_AT + LINE_GAP} className={styles.lineRow}>
-                {c.line.second}
-                {c.line.accent ? <em>{c.line.accent}</em> : null}
+                {withAccent(c.line.second, c.line.accent)}
               </SplitReveal>
             </p>
 
